@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 Maths — Interactive Study Lab</title>
+<style>
+  :root{
+    --paper:#fbfaf6;
+    --ink:#10243e;
+    --ink-soft:#3a5572;
+    --line:#d7e0ea;
+    --card:#ffffff;
+    --blue:#2563eb;
+    --blue-deep:#1d4ed8;
+    --orange:#ea580c;
+    --green:#15803d;
+    --violet:#7c3aed;
+    --rose:#e11d48;
+    --amber:#d97706;
+    --shadow:0 1px 2px rgba(16,36,62,.06),0 8px 24px rgba(16,36,62,.08);
+    --mono:"SFMono-Regular",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:
+      linear-gradient(transparent 23px, rgba(37,99,235,.05) 24px),
+      linear-gradient(90deg, transparent 23px, rgba(37,99,235,.05) 24px),
+      var(--paper);
+    background-size:24px 24px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+
+  /* ---------- HEADER ---------- */
+  header.top{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,250,246,.9);
+    backdrop-filter:blur(10px);
+    border-bottom:2px solid var(--ink);
+  }
+  .top-inner{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:baseline;gap:10px}
+  .brand .grade{
+    font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.12em;
+    background:var(--ink);color:var(--paper);padding:4px 8px;border-radius:4px;
+  }
+  .brand h1{font-size:18px;margin:0;font-weight:800;letter-spacing:-.01em}
+  nav.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+  nav.chips a{
+    font-size:12.5px;font-weight:600;text-decoration:none;color:var(--ink-soft);
+    border:1.5px solid var(--line);padding:6px 11px;border-radius:999px;background:var(--card);
+    transition:all .18s ease;white-space:nowrap;
+  }
+  nav.chips a:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}
+
+  /* ---------- HERO ---------- */
+  .hero{max-width:1080px;margin:0 auto;padding:56px 20px 30px;position:relative}
+  .hero .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.18em;color:var(--blue);text-transform:uppercase;font-weight:700}
+  .hero h2{font-size:clamp(34px,6vw,60px);line-height:1.02;margin:14px 0 8px;font-weight:850;letter-spacing:-.025em}
+  .hero h2 em{font-style:normal;color:var(--blue);position:relative}
+  .hero h2 em::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:10px;background:rgba(37,99,235,.16);z-index:-1}
+  .hero p.lead{font-size:18px;max-width:60ch;color:var(--ink-soft)}
+  .stat-row{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
+  .stat{display:flex;flex-direction:column}
+  .stat b{font-size:30px;font-weight:800;line-height:1}
+  .stat span{font-size:12.5px;color:var(--ink-soft);font-family:var(--mono);letter-spacing:.04em}
+
+  /* ---------- LAYOUT ---------- */
+  main{max-width:1080px;margin:0 auto;padding:10px 20px 80px}
+  section.chapter{padding:48px 0;border-top:2px solid var(--ink)}
+  .ch-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:8px}
+  .ch-num{
+    font-family:var(--mono);font-weight:800;font-size:15px;color:var(--paper);
+    background:var(--accent,var(--blue));min-width:44px;height:44px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;letter-spacing:.02em;
+  }
+  .ch-head h3{margin:0;font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.02em}
+  .ch-head .sub{color:var(--ink-soft);font-size:14.5px;margin-top:2px}
+
+  .concept{
+    background:var(--card);border:1.5px solid var(--line);border-radius:14px;
+    padding:20px 22px;margin:18px 0;box-shadow:var(--shadow);
+  }
+  .concept h4{margin:0 0 8px;font-size:17px;font-weight:800;display:flex;align-items:center;gap:9px}
+  .concept h4 .tag{font-family:var(--mono);font-size:11px;background:var(--accent,var(--blue));color:#fff;padding:2px 7px;border-radius:5px;letter-spacing:.05em;font-weight:700}
+  .concept p{margin:8px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}.stat-row{gap:18px}}
+
+  .formula{
+    font-family:var(--mono);background:#0f172a;color:#e2e8f0;border-radius:10px;
+    padding:14px 16px;margin:12px 0;font-size:15px;overflow-x:auto;border-left:4px solid var(--accent,var(--blue));
+  }
+  .formula .hl{color:#fbbf24}
+  .frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 3px}
+  .frac .num{border-bottom:1.5px solid currentColor;padding:0 4px}
+  .frac .den{padding:0 4px}
+  .rt{border-top:1.5px solid currentColor;padding:0 2px}
+
+  .example{background:#fff8f0;border:1.5px dashed var(--amber);border-radius:12px;padding:16px 18px;margin:16px 0}
+  .example .lbl{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--amber);letter-spacing:.1em;text-transform:uppercase}
+  .example p{margin:6px 0}
+  .step{padding-left:14px;border-left:2px solid var(--line);margin:6px 0}
+
+  .key{background:rgba(21,128,61,.08);border-radius:8px;padding:3px 7px;font-weight:700;color:var(--green)}
+
+  /* ---------- WIDGETS ---------- */
+  .lab{
+    background:var(--card);border:2px solid var(--ink);border-radius:16px;
+    padding:20px;margin:22px 0;box-shadow:var(--shadow);
+  }
+  .lab-title{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;margin-bottom:4px}
+  .lab-title .dot{width:10px;height:10px;border-radius:50%;background:var(--accent,var(--blue));box-shadow:0 0 0 4px color-mix(in srgb,var(--accent,var(--blue)) 22%,transparent)}
+  .lab-hint{font-size:13px;color:var(--ink-soft);margin-bottom:14px}
+  .controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0 14px}
+  .control{display:flex;flex-direction:column;gap:3px;font-size:12.5px}
+  .control label{font-family:var(--mono);font-weight:700;color:var(--ink-soft)}
+  .control input[type=number],.control input[type=text]{
+    width:90px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:14px;color:var(--ink);
+  }
+  .control input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+  input[type=range]{accent-color:var(--accent,var(--blue));width:160px}
+  .slider-wrap{display:flex;flex-direction:column;gap:2px;font-size:12.5px;font-family:var(--mono);color:var(--ink-soft)}
+  .slider-wrap b{color:var(--ink);font-size:15px}
+  button.run{
+    background:var(--ink);color:var(--paper);border:none;padding:9px 18px;border-radius:9px;
+    font-weight:700;font-size:13.5px;cursor:pointer;transition:transform .12s,background .2s;font-family:inherit;
+  }
+  button.run:hover{background:var(--blue);transform:translateY(-1px)}
+  button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  button.ghost:hover{border-color:var(--blue);color:var(--blue);background:transparent}
+  .readout{font-family:var(--mono);font-size:14px;background:#f1f5f9;border-radius:9px;padding:12px 14px;margin-top:8px;white-space:pre-wrap;line-height:1.7}
+  .readout .ok{color:var(--green);font-weight:700}
+  .readout .no{color:var(--rose);font-weight:700}
+  .readout .em{color:var(--blue);font-weight:700}
+  svg.plot{width:100%;height:auto;display:block;background:#fff;border:1.5px solid var(--line);border-radius:10px;touch-action:none}
+  .tree-svg{width:100%;height:auto;background:#fff;border:1.5px solid var(--line);border-radius:10px}
+
+  /* quiz */
+  .quiz{margin-top:14px}
+  .quiz .q{font-weight:700;margin-bottom:8px}
+  .opt{display:block;width:100%;text-align:left;background:#f8fafc;border:1.5px solid var(--line);border-radius:9px;padding:10px 13px;margin:6px 0;cursor:pointer;font-size:14px;transition:.15s;font-family:inherit;color:var(--ink)}
+  .opt:hover{border-color:var(--blue)}
+  .opt.correct{background:rgba(21,128,61,.12);border-color:var(--green);color:var(--green);font-weight:700}
+  .opt.wrong{background:rgba(225,29,72,.1);border-color:var(--rose);color:var(--rose)}
+
+  details.deep{margin:14px 0;border:1.5px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+  details.deep summary{cursor:pointer;padding:13px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  details.deep summary::-webkit-details-marker{display:none}
+  details.deep summary::after{content:"+";font-family:var(--mono);font-size:20px;color:var(--blue)}
+  details.deep[open] summary::after{content:"–"}
+  details.deep .body{padding:0 16px 16px}
+
+  footer{border-top:2px solid var(--ink);padding:30px 20px;text-align:center;color:var(--ink-soft);font-size:13px;font-family:var(--mono)}
+  .pill{display:inline-block;font-size:11px;font-family:var(--mono);padding:2px 8px;border-radius:5px;background:rgba(37,99,235,.1);color:var(--blue-deep);font-weight:700;margin:2px}
+  .progress-fixed{position:fixed;left:0;top:0;height:3px;background:var(--blue);width:0;z-index:60;transition:width .1s}
+</style>
+</head>
+<body>
+<div class="progress-fixed" id="prog"></div>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="grade">CLASS X</span>
+      <h1>Maths Study Lab</h1>
+    </div>
+    <nav class="chips">
+      <a href="#ch1">Real Numbers</a>
+      <a href="#ch2">Polynomials</a>
+      <a href="#ch3">Linear Eqns</a>
+      <a href="#ch4">Quadratics</a>
+      <a href="#ch7">Coordinate</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">NCERT · Mathematics · Five Chapters</div>
+  <h2>Don't just read maths.<br><em>Play with it.</em></h2>
+  <p class="lead">Every theorem, formula and trick from your NCERT chapters — paired with live tools you can drag, slide and solve. Built strictly to the syllabus, from factor trees to parabolas.</p>
+  <div class="stat-row">
+    <div class="stat"><b>5</b><span>chapters</span></div>
+    <div class="stat"><b>6</b><span>live tools</span></div>
+    <div class="stat"><b>100%</b><span>NCERT-aligned</span></div>
+    <div class="stat"><b>∞</b><span>practice tries</span></div>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ CHAPTER 1 ============ -->
+<section class="chapter" id="ch1" style="--accent:var(--blue)">
+  <div class="ch-head">
+    <div class="ch-num">01</div>
+    <div><h3>Real Numbers</h3><div class="sub">Fundamental Theorem of Arithmetic · HCF & LCM · Irrational numbers</div></div>
+  </div>
+
+  <div class="concept">
+    <h4><span class="tag">THEOREM</span>Fundamental Theorem of Arithmetic</h4>
+    <p>Every <b>composite number</b> can be written as a product of primes, and this factorisation is <b>unique</b> — except for the order of the factors.</p>
+    <p class="step">Example: 32760 = 2 × 2 × 2 × 3 × 3 × 5 × 7 × 13 = 2<sup>3</sup> × 3<sup>2</sup> × 5 × 7 × 13. No other set of primes can build 32760.</p>
+  </div>
+
+  <div class="lab" id="lab-tree">
+    <div class="lab-title"><span class="dot"></span>Factor Tree Builder</div>
+    <div class="lab-hint">Type any whole number (2–999999) and watch it split into its prime factors, branch by branch.</div>
+    <div class="controls">
+      <div class="control"><label>Number</label><input type="number" id="tree-n" value="32760" min="2" max="999999"></div>
+      <button class="run" onclick="buildTree()">Grow the tree</button>
+      <button class="ghost run" onclick="document.getElementById('tree-n').value=140;buildTree()">Try 140</button>
+    </div>
+    <svg class="tree-svg" id="tree-svg" viewBox="0 0 700 360" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="readout" id="tree-out">Prime factorisation appears here.</div>
+  </div>
+
+  <div class="concept">
+    <h4><span class="tag">METHOD</span>HCF & LCM by Prime Factorisation</h4>
+    <p><b>HCF</b> = product of the <b>smallest</b> power of each <i>common</i> prime factor.<br>
+       <b>LCM</b> = product of the <b>greatest</b> power of every prime factor that appears.</p>
+    <div class="formula">For any two numbers: <span class="hl">HCF(a, b) × LCM(a, b) = a × b</span></div>
+    <p class="step">Note: this product rule works only for <b>two</b> numbers, not three.</p>
+  </div>
+
+  <div class="lab" id="lab-hcf">
+    <div class="lab-title"><span class="dot"></span>HCF / LCM Engine</div>
+    <div class="lab-hint">Enter two numbers. The tool shows each prime factorisation, then picks the smallest and greatest powers.</div>
+    <div class="controls">
+      <div class="control"><label>a</label><input type="number" id="hcf-a" value="96" min="1"></div>
+      <div class="control"><label>b</label><input type="number" id="hcf-b" value="404" min="1"></div>
+      <button class="run" onclick="computeHL()">Compute</button>
+    </div>
+    <div class="readout" id="hcf-out">Results appear here.</div>
+  </div>
+
+  <div class="concept">
+    <h4><span class="tag">PROOF</span>Irrational Numbers</h4>
+    <p>A number is <b>irrational</b> if it can't be written as <span class="frac"><span class="num">p</span><span class="den">q</span></span> (q ≠ 0, p, q integers). We prove <span class="rt">√</span><span style="border-top:1.5px solid;">2</span>, <span class="rt">√</span><span style="border-top:1.5px solid;">3</span>, <span class="rt">√</span><span style="border-top:1.5px solid;">5</span> are irrational using <b>proof by contradiction</b>.</p>
+    <details class="deep">
+      <summary>See the full proof that √2 is irrational</summary>
+      <div class="body">
+        <div class="step">1. Assume √2 = a/b where a, b are coprime (no common factor).</div>
+        <div class="step">2. Then 2b<sup>2</sup> = a<sup>2</sup>, so 2 divides a<sup>2</sup> → 2 divides a (Theorem 1.2).</div>
+        <div class="step">3. Write a = 2c → 2b<sup>2</sup> = 4c<sup>2</sup> → b<sup>2</sup> = 2c<sup>2</sup>, so 2 divides b too.</div>
+        <div class="step">4. Now a and b share factor 2 — but we said they were coprime. <b>Contradiction!</b></div>
+        <div class="step">5. So our assumption was wrong: √2 is <span class="key">irrational</span>.</div>
+        <p style="margin-top:10px"><b>Key tool — Theorem 1.2:</b> If a prime p divides a<sup>2</sup>, then p divides a.</p>
+      </div>
+    </details>
+    <p>Also remember: a rational ± an irrational is <b>irrational</b>; a non-zero rational × an irrational is <b>irrational</b>. (e.g. 5 − √3, 3√2 are irrational.)</p>
+  </div>
+
+  <div class="lab quiz" id="quiz1">
+    <div class="lab-title"><span class="dot"></span>Quick check</div>
+    <div class="q">Can 6<sup>n</sup> ever end in the digit 0 for a natural number n?</div>
+    <button class="opt" onclick="ans(this,1)">Yes, when n is large enough</button>
+    <button class="opt" onclick="ans(this,0)">No — 6<sup>n</sup> = 2<sup>n</sup>·3<sup>n</sup> has no factor of 5, so it can never end in 0</button>
+    <button class="opt" onclick="ans(this,1)">Only when n is even</button>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 2 ============ -->
+<section class="chapter" id="ch2" style="--accent:var(--violet)">
+  <div class="ch-head">
+    <div class="ch-num">02</div>
+    <div><h3>Polynomials</h3><div class="sub">Zeroes & their geometry · Relationship between zeroes and coefficients</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="concept">
+      <h4><span class="tag">IDEA</span>Degrees</h4>
+      <p>Degree 1 → <b>linear</b> (ax + b). Degree 2 → <b>quadratic</b> (ax<sup>2</sup>+bx+c). Degree 3 → <b>cubic</b>.</p>
+      <p>A polynomial of degree n has <b>at most n zeroes</b>.</p>
+    </div>
+    <div class="concept">
+      <h4><span class="tag">GEOMETRY</span>Zeroes = x-intercepts</h4>
+      <p>The zeroes of p(x) are exactly the x-coordinates where the graph y = p(x) <b>crosses the x-axis</b>.</p>
+      <p>A parabola can cut the axis at 2 points (2 zeroes), touch it (1 zero), or miss it (0 zeroes).</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h4><span class="tag">FORMULA</span>Zeroes & Coefficients</h4>
+    <p>For quadratic <b>ax<sup>2</sup> + bx + c</b> with zeroes α, β:</p>
+    <div class="formula">α + β = <span class="hl">−b / a</span>          α · β = <span class="hl">c / a</span></div>
+    <p>For cubic <b>ax<sup>3</sup> + bx<sup>2</sup> + cx + d</b> with zeroes α, β, γ:</p>
+    <div class="formula">α+β+γ = −b/a    αβ+βγ+γα = c/a    αβγ = <span class="hl">−d / a</span></div>
+  </div>
+
+  <div class="lab" id="lab-poly" style="--accent:var(--violet)">
+    <div class="lab-title"><span class="dot"></span>Parabola Explorer</div>
+    <div class="lab-hint">Slide the coefficients of y = ax<sup>2</sup> + bx + c. Watch the curve move, see the zeroes appear, and check the sum/product rule live.</div>
+    <div class="controls">
+      <div class="slider-wrap">a = <b id="pa-v">1</b><input type="range" id="pa" min="-3" max="3" step="0.5" value="1" oninput="drawPoly()"></div>
+      <div class="slider-wrap">b = <b id="pb-v">-3</b><input type="range" id="pb" min="-6" max="6" step="0.5" value="-3" oninput="drawPoly()"></div>
+      <div class="slider-wrap">c = <b id="pc-v">-4</b><input type="range" id="pc" min="-6" max="6" step="0.5" value="-4" oninput="drawPoly()"></div>
+    </div>
+    <svg class="plot" id="poly-svg" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="readout" id="poly-out"></div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 3 ============ -->
+<section class="chapter" id="ch3" style="--accent:var(--green)">
+  <div class="ch-head">
+    <div class="ch-num">03</div>
+    <div><h3>Pair of Linear Equations in Two Variables</h3><div class="sub">Graphical · Substitution · Elimination · Consistency</div></div>
+  </div>
+
+  <div class="concept">
+    <h4><span class="tag">RULE</span>Three Cases for a<sub>1</sub>x+b<sub>1</sub>y+c<sub>1</sub>=0 and a<sub>2</sub>x+b<sub>2</sub>y+c<sub>2</sub>=0</h4>
+    <div class="grid2">
+      <div>
+        <p><b>Intersecting</b> — one unique solution (consistent)</p>
+        <div class="formula" style="border-color:var(--green)">a₁/a₂ <span class="hl">≠</span> b₁/b₂</div>
+        <p><b>Coincident</b> — infinitely many solutions (dependent)</p>
+        <div class="formula" style="border-color:var(--green)">a₁/a₂ = b₁/b₂ <span class="hl">=</span> c₁/c₂</div>
+      </div>
+      <div>
+        <p><b>Parallel</b> — no solution (inconsistent)</p>
+        <div class="formula" style="border-color:var(--green)">a₁/a₂ = b₁/b₂ <span class="hl">≠</span> c₁/c₂</div>
+        <p style="margin-top:18px">Algebra gives the same answers as graphs — but without reading messy decimals off graph paper.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab" id="lab-lines" style="--accent:var(--green)">
+    <div class="lab-title"><span class="dot"></span>Two-Lines Visualiser</div>
+    <div class="lab-hint">Set coefficients for both lines (written as a·x + b·y = c). The tool plots them, classifies the pair, and finds the meeting point if there is one.</div>
+    <div class="controls">
+      <div class="control"><label>Line 1: a₁</label><input type="number" id="l1a" value="1" step="0.5"></div>
+      <div class="control"><label>b₁</label><input type="number" id="l1b" value="3" step="0.5"></div>
+      <div class="control"><label>c₁</label><input type="number" id="l1c" value="6" step="0.5"></div>
+    </div>
+    <div class="controls">
+      <div class="control"><label>Line 2: a₂</label><input type="number" id="l2a" value="2" step="0.5"></div>
+      <div class="control"><label>b₂</label><input type="number" id="l2b" value="-3" step="0.5"></div>
+      <div class="control"><label>c₂</label><input type="number" id="l2c" value="12" step="0.5"></div>
+      <button class="run" onclick="drawLines()">Plot & classify</button>
+    </div>
+    <svg class="plot" id="lines-svg" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="readout" id="lines-out"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="concept">
+      <h4><span class="tag">METHOD</span>Substitution</h4>
+      <div class="step">1. From one equation, write x in terms of y (or vice-versa).</div>
+      <div class="step">2. Substitute into the other equation → one variable.</div>
+      <div class="step">3. Solve, then back-substitute.</div>
+    </div>
+    <div class="concept">
+      <h4><span class="tag">METHOD</span>Elimination</h4>
+      <div class="step">1. Multiply equations to match a coefficient.</div>
+      <div class="step">2. Add / subtract to cancel one variable.</div>
+      <div class="step">3. Solve the single-variable equation, back-substitute.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 4 ============ -->
+<section class="chapter" id="ch4" style="--accent:var(--orange)">
+  <div class="ch-head">
+    <div class="ch-num">04</div>
+    <div><h3>Quadratic Equations</h3><div class="sub">Factorisation · Quadratic formula · Discriminant & nature of roots</div></div>
+  </div>
+
+  <div class="concept">
+    <h4><span class="tag">FORM</span>Standard Quadratic</h4>
+    <p>ax<sup>2</sup> + bx + c = 0, where a ≠ 0. A real number α is a <b>root</b> if aα<sup>2</sup>+bα+c = 0. Roots of the equation = zeroes of the polynomial.</p>
+    <div class="formula">x = <span class="frac"><span class="num">−b ± √(b<sup>2</sup> − 4ac)</span><span class="den">2a</span></span></div>
+  </div>
+
+  <div class="concept">
+    <h4><span class="tag">KEY</span>Discriminant  D = b<sup>2</sup> − 4ac</h4>
+    <div class="grid2">
+      <div>
+        <p>D &gt; 0 → <span class="key">two distinct real roots</span></p>
+        <p>D = 0 → <b style="color:var(--orange)">two equal real roots</b></p>
+        <p>D &lt; 0 → <b style="color:var(--rose)">no real roots</b></p>
+      </div>
+      <div><p>The discriminant decides the <i>nature</i> of the roots before you even solve — handy for "is it possible?" word problems.</p></div>
+    </div>
+  </div>
+
+  <div class="lab" id="lab-quad" style="--accent:var(--orange)">
+    <div class="lab-title"><span class="dot"></span>Quadratic Solver + Parabola</div>
+    <div class="lab-hint">Enter a, b, c. Get the discriminant, the nature of the roots, the exact roots, and a plotted parabola with its real roots marked.</div>
+    <div class="controls">
+      <div class="control"><label>a</label><input type="number" id="qa" value="1" step="1"></div>
+      <div class="control"><label>b</label><input type="number" id="qb" value="7" step="1"></div>
+      <div class="control"><label>c</label><input type="number" id="qc" value="-60" step="1"></div>
+      <button class="run" onclick="solveQuad()">Solve</button>
+      <button class="ghost run" onclick="setQuad(2,-4,3)">D &lt; 0 demo</button>
+      <button class="ghost run" onclick="setQuad(1,-4,4)">D = 0 demo</button>
+    </div>
+    <svg class="plot" id="quad-svg" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="readout" id="quad-out"></div>
+  </div>
+
+  <div class="example">
+    <div class="lbl">NCERT word problem</div>
+    <p>A pole must stand on a circular park (diameter 13 m) so its distances from two opposite gates differ by 7 m. If BP = x, then AP = x + 7, and AP<sup>2</sup>+BP<sup>2</sup> = 13<sup>2</sup>.</p>
+    <p class="step">→ 2x<sup>2</sup> + 14x − 120 = 0 → x<sup>2</sup> + 7x − 60 = 0. D = 289 &gt; 0, so x = 5. Pole: 5 m from B, 12 m from A. ✔ Possible.</p>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 7 ============ -->
+<section class="chapter" id="ch7" style="--accent:var(--rose)">
+  <div class="ch-head">
+    <div class="ch-num">07</div>
+    <div><h3>Coordinate Geometry</h3><div class="sub">Distance formula · Section & mid-point formula</div></div>
+  </div>
+
+  <div class="concept">
+    <h4><span class="tag">FORMULA</span>Distance & Section</h4>
+    <p>Distance between P(x₁,y₁) and Q(x₂,y₂):</p>
+    <div class="formula" style="border-color:var(--rose)">PQ = √[ (x₂−x₁)<sup>2</sup> + (y₂−y₁)<sup>2</sup> ]</div>
+    <p>Point dividing PQ internally in ratio m₁ : m₂:</p>
+    <div class="formula" style="border-color:var(--rose)">( <span class="hl">(m₁x₂+m₂x₁)/(m₁+m₂)</span> , <span class="hl">(m₁y₂+m₂y₁)/(m₁+m₂)</span> )</div>
+    <p>Mid-point (ratio 1:1): ( (x₁+x₂)/2 , (y₁+y₂)/2 ).</p>
+  </div>
+
+  <div class="lab" id="lab-coord" style="--accent:var(--rose)">
+    <div class="lab-title"><span class="dot"></span>Drag-the-Points Grid</div>
+    <div class="lab-hint">Drag the two blue points anywhere. The distance updates live. Move the ratio slider to see the dividing point P slide along the segment.</div>
+    <div class="controls">
+      <div class="slider-wrap">ratio m₁ : m₂ = <b id="ratio-v">1 : 1</b><input type="range" id="ratio" min="1" max="9" step="1" value="1" oninput="updateCoord()"></div>
+    </div>
+    <svg class="plot" id="coord-svg" viewBox="0 0 480 380" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="readout" id="coord-out"></div>
+  </div>
+
+  <div class="example">
+    <div class="lbl">Type of triangle</div>
+    <p>Points (3,2), (−2,−3), (2,3): PQ=√50, QR=√52, PR=√2. Since PQ<sup>2</sup>+PR<sup>2</sup>=50+2=52=QR<sup>2</sup>, angle P = 90° → <b>right triangle</b>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Built to the NCERT Class X syllabus · Chapters 1, 2, 3, 4 & 7 · Slide, drag and solve — then go ace the paper.
+</footer>
+
+<script>
+/* ---------- progress bar + nav highlight ---------- */
+const prog=document.getElementById('prog');
+window.addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;prog.style.width=p+'%';});
+
+/* ---------- quiz ---------- */
+function ans(btn,correct){
+  const sib=btn.parentElement.querySelectorAll('.opt');
+  sib.forEach(b=>b.disabled=true);
+  if(correct){btn.classList.add('correct');}
+  else{btn.classList.add('wrong');sib.forEach(b=>{if(b.getAttribute('onclick').includes(',0)'))b.classList.add('correct')});}
+}
+
+/* ================= CH1 : FACTOR TREE ================= */
+function primeFactors(n){
+  let f=[],d=2,x=n;
+  while(d*d<=x){while(x%d===0){f.push(d);x/=d;}d++;}
+  if(x>1)f.push(x);
+  return f;
+}
+function powersString(f){
+  const m={};f.forEach(p=>m[p]=(m[p]||0)+1);
+  return Object.keys(m).map(p=>m[p]>1?`${p}<sup>${m[p]}</sup>`:`${p}`).join(' × ');
+}
+function buildTree(){
+  let n=parseInt(document.getElementById('tree-n').value);
+  const svg=document.getElementById('tree-svg');const out=document.getElementById('tree-out');
+  if(!n||n<2){out.innerHTML='Enter a whole number ≥ 2.';svg.innerHTML='';return;}
+  if(primeFactors(n).length===1){out.innerHTML=`<b>${n}</b> is already <span class="em">prime</span> — it can't be split further.`;}
+  // build chain: n -> smallest prime * rest
+  let nodes=[];let cur=n;
+  while(true){
+    const f=primeFactors(cur);
+    if(f.length<=1){nodes.push({val:cur,prime:cur,rest:null});break;}
+    const p=f[0];const rest=cur/p;
+    nodes.push({val:cur,prime:p,rest:rest});
+    cur=rest;
+  }
+  // layout
+  let W=700,levelY=46,startX=350;
+  let h=Math.max(360, nodes.length*levelY+70);
+  svg.setAttribute('viewBox',`0 0 ${W} ${h}`);
+  let s='';let x=startX;let delay=0;
+  for(let i=0;i<nodes.length;i++){
+    const nd=nodes[i];const y=40+i*levelY;
+    if(i<nodes.length-1){
+      const ny=40+(i+1)*levelY;
+      const px=x-95, rx=x+5;
+      s+=line(x,y+14,px,ny-8,delay);
+      s+=line(x,y+14,rx,ny-8,delay+.05);
+      s+=box(x,y,nd.val,'#10243e',delay);
+      s+=box(px,ny,nd.prime,'#2563eb',delay+.1); // prime leaf
+      x=rx; // move parent position to the rest branch
+    }else{
+      s+=box(x,y,nd.val,'#2563eb',delay);
+    }
+    delay+=.18;
+  }
+  svg.innerHTML=s;
+  out.innerHTML=`<b>${n}</b> = <span class="em">${powersString(primeFactors(n))}</span>`;
+}
+function box(cx,cy,t,color,d){
+  const w=Math.max(46, String(t).length*13+18);
+  return `<g style="opacity:0;animation:pop .35s ${d}s forwards">
+    <rect x="${cx-w/2}" y="${cy}" width="${w}" height="30" rx="7" fill="#fff" stroke="${color}" stroke-width="2.5"/>
+    <text x="${cx}" y="${cy+20}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="15" fill="${color}">${t}</text></g>`;
+}
+function line(x1,y1,x2,y2,d){
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#94a3b8" stroke-width="2" style="opacity:0;animation:fade .3s ${d}s forwards"/>`;
+}
+const styleAnim=document.createElement('style');
+styleAnim.textContent='@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.9)}to{opacity:1;transform:none}}@keyframes fade{to{opacity:1}}';
+document.head.appendChild(styleAnim);
+buildTree();
+
+/* ================= CH1 : HCF/LCM ================= */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;}
+function computeHL(){
+  const a=parseInt(document.getElementById('hcf-a').value),b=parseInt(document.getElementById('hcf-b').value);
+  const out=document.getElementById('hcf-out');
+  if(!a||!b||a<1||b<1){out.innerHTML='Enter two positive integers.';return;}
+  const g=gcd(a,b);const l=a/g*b;
+  out.innerHTML=
+    `a = ${a} = <span class="em">${powersString(primeFactors(a))}</span>\n`+
+    `b = ${b} = <span class="em">${powersString(primeFactors(b))}</span>\n`+
+    `\nHCF(${a}, ${b}) = <span class="ok">${g}</span>   (smallest powers of common primes)\n`+
+    `LCM(${a}, ${b}) = <span class="ok">${l}</span>   (greatest powers of all primes)\n`+
+    `\nCheck:  HCF × LCM = ${g} × ${l} = ${g*l}  =  a × b = ${a*b}  ✔`;
+}
+computeHL();
+
+/* ================= CH2 : PARABOLA ================= */
+function plotAxes(W,H,cx,cy,scale){
+  let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
+  for(let gx=0;gx<W;gx+=scale){s+=`<line x1="${gx}" y1="0" x2="${gx}" y2="${H}" stroke="#eef2f7" stroke-width="1"/>`;}
+  for(let gy=0;gy<H;gy+=scale){s+=`<line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="#eef2f7" stroke-width="1"/>`;}
+  s+=`<line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="#64748b" stroke-width="1.5"/>`;
+  s+=`<line x1="${cx}" y1="0" x2="${cx}" y2="${H}" stroke="#64748b" stroke-width="1.5"/>`;
+  s+=`<text x="${W-10}" y="${cy-8}" font-size="11" fill="#64748b" text-anchor="end" font-family="monospace">x</text>`;
+  s+=`<text x="${cx+8}" y="14" font-size="11" fill="#64748b" font-family="monospace">y</text>`;
+  return s;
+}
+function drawPoly(){
+  const a=parseFloat(document.getElementById('pa').value),b=parseFloat(document.getElementById('pb').value),c=parseFloat(document.getElementById('pc').value);
+  document.getElementById('pa-v').textContent=a;document.getElementById('pb-v').textContent=b;document.getElementById('pc-v').textContent=c;
+  const W=480,H=360,scale=24,cx=W/2,cy=H/2;
+  let s=plotAxes(W,H,cx,cy,scale);
+  let path='';
+  for(let px=0;px<=W;px+=2){
+    const xv=(px-cx)/scale;const yv=a*xv*xv+b*xv+c;const py=cy-yv*scale;
+    path+=(px===0?'M':'L')+px+' '+py+' ';
+  }
+  s+=`<path d="${path}" fill="none" stroke="#7c3aed" stroke-width="3"/>`;
+  const out=document.getElementById('poly-out');
+  if(a===0){
+    s+=`<text x="${cx+10}" y="30" font-size="12" fill="#e11d48">a = 0 → not quadratic (it's a line)</text>`;
+    out.innerHTML='a must be ≠ 0 for a quadratic.';
+  }else{
+    const D=b*b-4*a*c;
+    let info=`y = ${a}x² + ${b}x + ${c}\nDiscriminant b²−4ac = ${D.toFixed(2)}\n`;
+    if(D>=0){
+      const r1=(-b+Math.sqrt(D))/(2*a),r2=(-b-Math.sqrt(D))/(2*a);
+      [r1,r2].forEach(r=>{const px=cx+r*scale;s+=`<circle cx="${px}" cy="${cy}" r="5.5" fill="#7c3aed" stroke="#fff" stroke-width="2"/>`;});
+      info+=`Zeroes: <span class="em">${r1.toFixed(2)}</span> and <span class="em">${r2.toFixed(2)}</span>\n`;
+      info+=`α + β = ${(r1+r2).toFixed(2)}  =  −b/a = ${(-b/a).toFixed(2)} ✔\n`;
+      info+=`α · β = ${(r1*r2).toFixed(2)}  =  c/a = ${(c/a).toFixed(2)} ✔`;
+    }else{info+=`<span class="no">No real zeroes</span> — the parabola never touches the x-axis.`;}
+    out.innerHTML=info;
+  }
+  document.getElementById('poly-svg').innerHTML=s;
+}
+drawPoly();
+
+/* ================= CH3 : TWO LINES ================= */
+function drawLines(){
+  const a1=+document.getElementById('l1a').value,b1=+document.getElementById('l1b').value,c1=+document.getElementById('l1c').value;
+  const a2=+document.getElementById('l2a').value,b2=+document.getElementById('l2b').value,c2=+document.getElementById('l2c').value;
+  const W=480,H=360,scale=18,cx=W/2,cy=H/2;
+  let s=plotAxes(W,H,cx,cy,scale);
+  function lineSeg(a,b,c,color){
+    // a x + b y = c
+    let pts=[];
+    for(let xv=-15;xv<=15;xv+=30){if(b!==0){const yv=(c-a*xv)/b;pts.push([xv,yv]);}}
+    if(b===0&&a!==0){const xv=c/a;pts=[[xv,-15],[xv,15]];}
+    if(pts.length<2)return '';
+    const [p1,p2]=pts;
+    return `<line x1="${cx+p1[0]*scale}" y1="${cy-p1[1]*scale}" x2="${cx+p2[0]*scale}" y2="${cy-p2[1]*scale}" stroke="${color}" stroke-width="3"/>`;
+  }
+  s+=lineSeg(a1,b1,c1,'#15803d');
+  s+=lineSeg(a2,b2,c2,'#ea580c');
+  const out=document.getElementById('lines-out');
+  const det=a1*b2-a2*b1;
+  let info=`Line 1: ${a1}x + ${b1}y = ${c1}  (green)\nLine 2: ${a2}x + ${b2}y = ${c2}  (orange)\n\n`;
+  const r1=a1/a2, r2=b1/b2, r3=c1/c2;
+  if(Math.abs(det)>1e-9){
+    const x=(c1*b2-c2*b1)/det, y=(a1*c2-a2*c1)/det;
+    info+=`a₁/a₂ ≠ b₁/b₂ → <span class="ok">Intersecting · unique solution</span>\nMeeting point: ( ${x.toFixed(2)} , ${y.toFixed(2)} )`;
+    s+=`<circle cx="${cx+x*scale}" cy="${cy-y*scale}" r="6" fill="#10243e" stroke="#fff" stroke-width="2"/>`;
+  }else{
+    if(Math.abs(r1-r3)<1e-9 && Math.abs(r2-r3)<1e-9){
+      info+=`a₁/a₂ = b₁/b₂ = c₁/c₂ → <span class="em">Coincident · infinitely many solutions</span>`;
+    }else{
+      info+=`a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → <span class="no">Parallel · no solution</span>`;
+    }
+  }
+  out.innerHTML=info;
+  document.getElementById('lines-svg').innerHTML=s;
+}
+drawLines();
+
+/* ================= CH4 : QUADRATIC SOLVER ================= */
+function setQuad(a,b,c){document.getElementById('qa').value=a;document.getElementById('qb').value=b;document.getElementById('qc').value=c;solveQuad();}
+function solveQuad(){
+  const a=+document.getElementById('qa').value,b=+document.getElementById('qb').value,c=+document.getElementById('qc').value;
+  const out=document.getElementById('quad-out');
+  if(a===0){out.innerHTML='a must be ≠ 0 for a quadratic equation.';document.getElementById('quad-svg').innerHTML='';return;}
+  const D=b*b-4*a*c;
+  let info=`${a}x² + ${b}x + ${c} = 0\nDiscriminant D = b² − 4ac = ${b}² − 4(${a})(${c}) = <span class="em">${D}</span>\n\n`;
+  // auto-scale plot
+  const W=480,H=360,cx=W/2,cy=H/2;
+  let roots=[];
+  if(D>0){const r1=(-b+Math.sqrt(D))/(2*a),r2=(-b-Math.sqrt(D))/(2*a);roots=[r1,r2];
+    info+=`D > 0 → <span class="ok">two distinct real roots</span>\nx = ${r1.toFixed(3)} ,  ${r2.toFixed(3)}`;}
+  else if(D===0){const r=-b/(2*a);roots=[r];
+    info+=`D = 0 → <b style="color:#ea580c">two equal roots</b>\nx = ${r.toFixed(3)} (repeated)`;}
+  else{info+=`D < 0 → <span class="no">no real roots</span> (roots are imaginary)`;}
+  const maxR=roots.length?Math.max(3,...roots.map(r=>Math.abs(r))):4;
+  const scale=Math.min(40, (W/2-30)/maxR);
+  let s=plotAxes(W,H,cx,cy,Math.max(18,scale));
+  let path='';
+  for(let px=0;px<=W;px+=2){const xv=(px-cx)/scale;const yv=a*xv*xv+b*xv+c;const py=cy-yv*scale/ (Math.abs(a)>1?Math.abs(a):1);path+=(px===0?'M':'L')+px+' '+py+' ';}
+  s+=`<path d="${path}" fill="none" stroke="#ea580c" stroke-width="3"/>`;
+  roots.forEach(r=>{s+=`<circle cx="${cx+r*scale}" cy="${cy}" r="6" fill="#ea580c" stroke="#fff" stroke-width="2"/>`;});
+  document.getElementById('quad-svg').innerHTML=s;
+  out.innerHTML=info;
+}
+solveQuad();
+
+/* ================= CH7 : DRAG POINTS ================= */
+const coordSvg=document.getElementById('coord-svg');
+const CW=480,CH=380,Cscale=22,Ccx=CW/2,Ccy=CH/2;
+let P1={x:-4,y:3},P2={x:5,y:-2};
+function toScreen(p){return {x:Ccx+p.x*Cscale,y:Ccy-p.y*Cscale};}
+function toMath(sx,sy){return {x:Math.round((sx-Ccx)/Cscale*2)/2,y:Math.round((Ccy-sy)/Cscale*2)/2};}
+function updateCoord(){
+  const m=+document.getElementById('ratio').value;
+  document.getElementById('ratio-v').textContent=`${m} : 1`;
+  let s=plotAxes(CW,CH,Ccx,Ccy,Cscale);
+  const a=toScreen(P1),b=toScreen(P2);
+  s+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#e11d48" stroke-width="2.5"/>`;
+  // dividing point ratio m:1  -> between P1 and P2
+  const px=(m*P2.x+1*P1.x)/(m+1), py=(m*P2.y+1*P1.y)/(m+1);
+  const ps=toScreen({x:px,y:py});
+  s+=`<circle cx="${ps.x}" cy="${ps.y}" r="6" fill="#d97706" stroke="#fff" stroke-width="2"/>`;
+  s+=`<text x="${ps.x+9}" y="${ps.y-9}" font-size="12" font-family="monospace" fill="#d97706">P</text>`;
+  // endpoints (draggable)
+  [['p1',a,P1],['p2',b,P2]].forEach(([id,sc,mp])=>{
+    s+=`<circle class="drag" data-id="${id}" cx="${sc.x}" cy="${sc.y}" r="8" fill="#2563eb" stroke="#fff" stroke-width="2.5" style="cursor:grab"/>`;
+    s+=`<text x="${sc.x+10}" y="${sc.y-10}" font-size="12" font-family="monospace" fill="#2563eb">(${mp.x},${mp.y})</text>`;
+  });
+  coordSvg.innerHTML=s;
+  const dist=Math.hypot(P2.x-P1.x,P2.y-P1.y);
+  document.getElementById('coord-out').innerHTML=
+    `A(${P1.x}, ${P1.y})   B(${P2.x}, ${P2.y})\n`+
+    `Distance AB = √[(${P2.x}−${P1.x})² + (${P2.y}−${P1.y})²] = <span class="em">${dist.toFixed(3)}</span>\n`+
+    `Mid-point = ( ${((P1.x+P2.x)/2)} , ${((P1.y+P2.y)/2)} )\n`+
+    `Point dividing A→B in ${m}:1 = ( <span class="ok">${px.toFixed(2)}</span> , <span class="ok">${py.toFixed(2)}</span> )`;
+}
+let dragging=null;
+function svgPoint(evt){
+  const pt=coordSvg.createSVGPoint();
+  const t=evt.touches?evt.touches[0]:evt;
+  pt.x=t.clientX;pt.y=t.clientY;
+  return pt.matrixTransform(coordSvg.getScreenCTM().inverse());
+}
+function startDrag(e){const t=e.target;if(t.classList&&t.classList.contains('drag')){dragging=t.dataset.id;e.preventDefault();}}
+function moveDrag(e){
+  if(!dragging)return;e.preventDefault();
+  const p=svgPoint(e);const m=toMath(p.x,p.y);
+  m.x=Math.max(-10,Math.min(10,m.x));m.y=Math.max(-8,Math.min(8,m.y));
+  if(dragging==='p1')P1=m;else P2=m;updateCoord();
+}
+function endDrag(){dragging=null;}
+coordSvg.addEventListener('mousedown',startDrag);
+coordSvg.addEventListener('mousemove',moveDrag);
+window.addEventListener('mouseup',endDrag);
+coordSvg.addEventListener('touchstart',startDrag,{passive:false});
+coordSvg.addEventListener('touchmove',moveDrag,{passive:false});
+window.addEventListener('touchend',endDrag);
+updateCoord();
+</script>
+</body>
+</html>
